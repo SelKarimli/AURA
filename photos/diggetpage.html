@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D!GGET - Artist Page</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts for Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-color-hover: #1d4ed8;
+            --accent-color: #3b82f6;
+            --text-color: #e5e7eb;
+            --bg-color-dark: #111827;
+            --bg-color-mid: #1f2937;
+            --bg-color-light: #374151;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color-dark);
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--bg-color-mid);
+            box-shadow: 0 4px 6px -1px var(--shadow-color), 0 2px 4px -2px var(--shadow-color);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header-nav {
+            display: none;
+            gap: 1.5rem;
+        }
+        
+        .header-nav a,
+        .header-actions button {
+            color: #d1d5db;
+            transition-property: color, transform;
+            transition-duration: 300ms;
+        }
+
+        .header-nav a:hover {
+            color: #fff;
+        }
+
+        .header-actions {
+            display: none;
+            gap: 1rem;
+        }
+        
+        .header-button {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .header-button.sign-in {
+            background-color: var(--bg-color-light);
+            color: #fff;
+        }
+
+        .header-button.sign-in:hover {
+            background-color: var(--bg-color-light);
+        }
+
+        .header-button.get-started {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .header-button.get-started:hover {
+            background-color: var(--primary-color-hover);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            padding: 5rem 0;
+            background: linear-gradient(to bottom right, var(--bg-color-dark), var(--bg-color-mid));
+            text-align: center;
+        }
+
+        .hero-section-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fff;
+            margin-top: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.125rem;
+            color: #d1d5db;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 1rem;
+        }
+
+        .hero-buttons {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .hero-button {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            border-radius: 9999px;
+            box-shadow: 0 10px 15px -3px var(--shadow-color), 0 4px 6px -4px var(--shadow-color);
+            transition: all 0.3s ease;
+            transform: scale(1);
+        }
+
+        .hero-button:hover {
+            background-color: var(--primary-color-hover);
+            transform: scale(1.05);
+        }
+
+        .hero-button.secondary {
+            background-color: var(--bg-color-light);
+        }
+        .hero-button.secondary:hover {
+            background-color: var(--bg-color-light);
+        }
+
+        /* Sections */
+        .section-padding {
+            padding: 4rem 0;
+        }
+
+        .section-center {
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: #9ca3af;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 3rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-image {
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-image img {
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 25px -5px var(--shadow-color), 0 8px 10px -6px var(--shadow-color);
+            transform: scale(1);
+            transition: transform 0.5s ease;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Discography & Shows */
+        .card-grid {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .card {
+            background-color: var(--bg-color-light);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px var(--shadow-color), 0 4px 6px -4px var(--shadow-color);
+            transition: all 0.3s ease;
+            transform: scale(1);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .show-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px var(--shadow-color);
+            transition: all 0.3s ease;
+            transform: scale(1);
+        }
+        
+        .show-card:hover {
+            background-color: var(--bg-color-light);
+            transform: scale(1.05);
+        }
+
+        .show-date {
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .show-date-day {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .show-date-month {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #9ca3af;
+        }
+
+        .show-details {
+            flex: 1;
+        }
+
+        .show-details h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .show-details p {
+            color: #9ca3af;
+        }
+
+        .show-ticket-btn {
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: #fff;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .show-ticket-btn:hover {
+            background-color: var(--primary-color-hover);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--bg-color-mid);
+            padding-top: 4rem;
+            padding-bottom: 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            color: #9ca3af;
+        }
+
+        .social-links a:hover {
+            color: #fff;
+        }
+        
+        .footer-links-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 2rem;
+            text-align: center;
+        }
+        
+        .footer-bottom-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in { animation: fadeIn 0.8s ease-out; }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out; }
+        .delay-150 { animation-delay: 0.15s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-450 { animation-delay: 0.45s; }
+        
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .header-nav, .header-actions {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 4rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .about-grid .order-2 {
+                order: 2;
+            }
+            .about-grid .order-1 {
+                order: 1;
+            }
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .shows-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .footer-bottom {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .footer-bottom-links {
+                margin-top: 0;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-950">
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="header-logo">
+                <i class="fas fa-copyright" style="color: var(--accent-color);"></i>
+                <span>Aura</span>
+            </a>
+            <nav class="header-nav">
+                <a href="marketplace.html">Marketplace</a>
+                <a href="sell-copyright.html">Sell Copyright</a>
+                <a href="about.html">About</a>
+            </nav>
+            <div class="header-actions">
+                <button class="header-button sign-in">Sign In</button>
+                <button class="header-button get-started">Get Started</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-section-bg" style="background-image: url('https://placehold.co/1280x720/1f2937/fff?text=D!GGET');"></div>
+            <div class="hero-content">
+                <p class="animate-fade-in">Featured Artist</p>
+                <h1 class="animate-fade-in-up">D!GGET</h1>
+                <p class="animate-fade-in-up delay-150">A vibrant local band from Baku, D!GGET pushes the boundaries of post-punk with energetic performances and compelling lyrical narratives.</p>
+                <div class="hero-buttons">
+                    <button class="hero-button animate-fade-in-up delay-300">
+                        Listen Now <i class="fas fa-play ml-2"></i>
+                    </button>
+                    <button class="hero-button secondary animate-fade-in-up delay-450">
+                        Follow <i class="fas fa-plus ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="order-2">
+                        <h2 class="section-title">About D!<span class="highlight">GGET</span></h2>
+                        <p>Formed in the vibrant music scene of Baku, D!GGET quickly carved out a unique space for themselves with a sound that blends the raw energy of punk with the atmospheric textures of post-rock. Their music is a journey through introspective themes, urban landscapes, and socio-political commentary, all delivered with an electrifying stage presence.</p>
+                        <p>The band's members, with diverse musical backgrounds, found a common ground in their shared passion for pushing creative boundaries. Their live shows are known for being immersive experiences, drawing audiences in with powerful rhythms and haunting melodies.</p>
+                    </div>
+                    <div class="order-1 about-image">
+                        <img src="https://placehold.co/600x400/1f2937/fff?text=Band+Live+Photo" alt="D!GGET performing live">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discography Section -->
+        <section class="section-padding" style="background-color: var(--bg-color-mid);">
+            <div class="container">
+                <div class="section-center">
+                    <h2 class="section-title">Discography</h2>
+                    <p class="section-subtitle">Explore the full collection of albums and singles from D!GGET.</p>
+                </div>
+                <div class="card-grid">
+                    <!-- Album Card 1 -->
+                    <div class="card">
+                        <img src="https://placehold.co/400x400/1f2937/fff?text=EP+Artwork+1" alt="Album artwork for EP 1" class="card-img">
+                        <div class="card-content">
+                            <h3>Echoes from the Void</h3>
+                            <p>EP - Released 2023</p>
+                        </div>
+                    </div>
+                    <!-- Album Card 2 -->
+                    <div class="card">
+                        <img src="https://placehold.co/400x400/1f2937/fff?text=Album+Artwork+2" alt="Album artwork for full-length album 2" class="card-img">
+                        <div class="card-content">
+                            <h3>City Ghosts</h3>
+                            <p>Full Album - Released 2022</p>
+                        </div>
+                    </div>
+                    <!-- Album Card 3 -->
+                    <div class="card">
+                        <img src="https://placehold.co/400x400/1f2937/fff?text=Single+Artwork" alt="Artwork for single 'Streetlight Serenade'" class="card-img">
+                        <div class="card-content">
+                            <h3>Streetlight Serenade</h3>
+                            <p>Single - Released 2021</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Shows Section -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-center">
+                    <h2 class="section-title">Upcoming <span class="highlight">Shows</span></h2>
+                    <p class="section-subtitle">Catch D!GGET live at these venues.</p>
+                </div>
+                <div class="shows-grid" style="max-width: 960px; margin-left: auto; margin-right: auto;">
+                    <!-- Show Card 1 -->
+                    <div class="show-card" style="background-color: var(--bg-color-mid);">
+                        <div class="show-date">
+                            <div class="show-date-day">18</div>
+                            <div class="show-date-month">Sep</div>
+                        </div>
+                        <div class="show-details">
+                            <h4>The Red Club</h4>
+                            <p>Baku, Azerbaijan</p>
+                            <p>8:00 PM</p>
+                        </div>
+                        <a href="#" class="show-ticket-btn">Tickets</a>
+                    </div>
+                    <!-- Show Card 2 -->
+                    <div class="show-card" style="background-color: var(--bg-color-mid);">
+                        <div class="show-date">
+                            <div class="show-date-day">05</div>
+                            <div class="show-date-month">Oct</div>
+                        </div>
+                        <div class="show-details">
+                            <h4>Underground Stage</h4>
+                            <p>Tbilisi, Georgia</p>
+                            <p>9:30 PM</p>
+                        </div>
+                        <a href="#" class="show-ticket-btn">Tickets</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div style="grid-column: span 1 / span 2;">
+                    <div class="footer-logo">
+                        <i class="fas fa-copyright" style="color: var(--accent-color);"></i>
+                        <span>Aura</span>
+                    </div>
+                    <p style="color: #9ca3af; max-width: 400px;">The premier marketplace for buying and selling copyrights using cryptocurrency. Secure, transparent, and powered by blockchain technology.</p>
+                    <div class="social-links">
+                        <a href="#" class="hover:text-white transition-colors"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fab fa-discord text-xl"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fab fa-twitch text-xl"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fab fa-youtube text-xl"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fas fa-envelope text-xl"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-links-title">Platform</h4>
+                    <ul>
+                        <li><a href="#marketplace">Marketplace</a></li>
+                        <li><a href="#sell-copyright">Sell Copyright</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Fees</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-links-title">Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Legal</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p style="color: #6b7280; font-size: 0.875rem;">&copy; 2024 Aura. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#" style="color: #6b7280; transition: color 0.3s ease;">Terms of Service</a>
+                    <a href="#" style="color: #6b7280; transition: color 0.3s ease;">Privacy Policy</a>
+                    <a href="#" style="color: #6b7280; transition: color 0.3s ease;">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
