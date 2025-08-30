@@ -1,15 +1,15 @@
 /* General Styling */
 :root {
-    --primary-bg: #1A1A2E; /* Dark background */
-    --secondary-bg: #16213E; /* Slightly lighter dark for cards/sections */
-    --accent-color: #E94560; /* Reddish accent */
-    --highlight-blue: #70A0F6; /* Blue highlight */
+    --primary-bg: #1A0A2C; /* Dark background */
+    --secondary-bg: #2B1F3D; /* Slightly lighter dark for cards/sections */
+    --accent-color: #7E57C2; /* Deep purple accent */
+    --highlight-color: #673AB7; /* Primary purple highlight */
     --text-color: #E0E0E0; /* Light text */
     --light-gray: #A0A0A0; /* Lighter gray for descriptions */
-    --border-color: #30304C; /* Darker border for elements */
-    --button-bg-primary: linear-gradient(90deg, #70A0F6, #6080F0); /* Gradient for primary button */
-    --button-bg-secondary: #30304C; /* Darker background for secondary button */
-    --card-hover-border: #404060;
+    --border-color: #44335F; /* Darker border for elements */
+    --button-bg-primary: linear-gradient(90deg, #673AB7, #7E57C2); /* Gradient for primary button */
+    --button-bg-secondary: #44335F; /* Darker background for secondary button */
+    --card-hover-border: #673AB7;
     --card-shadow: rgba(0, 0, 0, 0.3);
 }
 

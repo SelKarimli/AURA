@@ -10,13 +10,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #2563eb;
-            --primary-color-hover: #1d4ed8;
-            --accent-color: #3b82f6;
+            --primary-color: #673AB7;
+            --primary-color-hover: #512DA8;
+            --accent-color: #7E57C2;
             --text-color: #e5e7eb;
-            --bg-color-dark: #111827;
-            --bg-color-mid: #1f2937;
-            --bg-color-light: #374151;
+            --bg-color-dark: #1A0A2C;
+            --bg-color-mid: #2B1F3D;
+            --bg-color-light: #44335F;
             --shadow-color: rgba(0, 0, 0, 0.4);
         }
 
@@ -48,13 +48,13 @@
             z-index: 50;
         }
 
-        .header .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-top: 1rem;
-            padding-bottom: 1rem;
-        }
+            .header .container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding-top: 1rem;
+                padding-bottom: 1rem;
+            }
 
         .header-logo {
             display: flex;
@@ -69,23 +69,23 @@
             display: none;
             gap: 1.5rem;
         }
-        
-        .header-nav a,
-        .header-actions button {
-            color: #d1d5db;
-            transition-property: color, transform;
-            transition-duration: 300ms;
-        }
 
-        .header-nav a:hover {
-            color: #fff;
-        }
+            .header-nav a,
+            .header-actions button {
+                color: #d1d5db;
+                transition-property: color, transform;
+                transition-duration: 300ms;
+            }
+
+                .header-nav a:hover {
+                    color: #fff;
+                }
 
         .header-actions {
             display: none;
             gap: 1rem;
         }
-        
+
         .header-button {
             padding: 0.5rem 1rem;
             border-radius: 9999px;
@@ -93,24 +93,24 @@
             transition: background-color 0.3s ease;
         }
 
-        .header-button.sign-in {
-            background-color: var(--bg-color-light);
-            color: #fff;
-        }
+            .header-button.sign-in {
+                background-color: var(--bg-color-light);
+                color: #fff;
+            }
 
-        .header-button.sign-in:hover {
-            background-color: var(--bg-color-light);
-        }
+                .header-button.sign-in:hover {
+                    background-color: var(--bg-color-light);
+                }
 
-        .header-button.get-started {
-            background-color: var(--primary-color);
-            color: #fff;
-        }
+            .header-button.get-started {
+                background-color: var(--primary-color);
+                color: #fff;
+            }
 
-        .header-button.get-started:hover {
-            background-color: var(--primary-color-hover);
-        }
-        
+                .header-button.get-started:hover {
+                    background-color: var(--primary-color-hover);
+                }
+
         /* Hero Section */
         .hero-section {
             position: relative;
@@ -126,28 +126,30 @@
             background-size: cover;
             background-position: center;
             opacity: 0.4;
+            /* Using the uploaded image for the hero background */
+            background-image: url('photos/digget.jpg');
         }
 
         .hero-content {
             position: relative;
             z-index: 10;
         }
-        
-        .hero-content h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            color: #fff;
-            margin-top: 1rem;
-        }
 
-        .hero-content p {
-            font-size: 1.125rem;
-            color: #d1d5db;
-            max-width: 48rem;
-            margin-left: auto;
-            margin-right: auto;
-            margin-top: 1rem;
-        }
+            .hero-content h1 {
+                font-size: 3rem;
+                font-weight: 800;
+                color: #fff;
+                margin-top: 1rem;
+            }
+
+            .hero-content p {
+                font-size: 1.125rem;
+                color: #d1d5db;
+                max-width: 48rem;
+                margin-left: auto;
+                margin-right: auto;
+                margin-top: 1rem;
+            }
 
         .hero-buttons {
             margin-top: 2rem;
@@ -167,17 +169,18 @@
             transform: scale(1);
         }
 
-        .hero-button:hover {
-            background-color: var(--primary-color-hover);
-            transform: scale(1.05);
-        }
+            .hero-button:hover {
+                background-color: var(--primary-color-hover);
+                transform: scale(1.05);
+            }
 
-        .hero-button.secondary {
-            background-color: var(--bg-color-light);
-        }
-        .hero-button.secondary:hover {
-            background-color: var(--bg-color-light);
-        }
+            .hero-button.secondary {
+                background-color: var(--bg-color-light);
+            }
+
+                .hero-button.secondary:hover {
+                    background-color: var(--bg-color-light);
+                }
 
         /* Sections */
         .section-padding {
@@ -187,7 +190,7 @@
         .section-center {
             text-align: center;
         }
-        
+
         .section-title {
             font-size: 2.25rem;
             font-weight: 700;
@@ -208,29 +211,31 @@
             gap: 3rem;
             align-items: center;
         }
-        
+
         .about-image {
             display: flex;
             justify-content: center;
         }
 
-        .about-image img {
-            border-radius: 0.75rem;
-            box-shadow: 0 20px 25px -5px var(--shadow-color), 0 8px 10px -6px var(--shadow-color);
-            transform: scale(1);
-            transition: transform 0.5s ease;
-        }
+            .about-image img {
+                border-radius: 0.75rem;
+                box-shadow: 0 20px 25px -5px var(--shadow-color), 0 8px 10px -6px var(--shadow-color);
+                transform: scale(1);
+                transition: transform 0.5s ease;
+                /* Using the uploaded image for the about section */
+                content: url('photos/digget.jpg');
+            }
 
-        .about-image img:hover {
-            transform: scale(1.05);
-        }
+                .about-image img:hover {
+                    transform: scale(1.05);
+                }
 
         /* Discography & Shows */
         .card-grid {
             display: grid;
             gap: 2rem;
         }
-        
+
         .card {
             background-color: var(--bg-color-light);
             border-radius: 0.5rem;
@@ -240,17 +245,17 @@
             transform: scale(1);
         }
 
-        .card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
-        }
-        
+            .card:hover {
+                transform: scale(1.05);
+                box-shadow: 0 0 30px rgba(126, 87, 194, 0.4);
+            }
+
         .card-img {
             width: 100%;
             height: 12rem;
             object-fit: cover;
         }
-        
+
         .card-content {
             padding: 1.5rem;
         }
@@ -265,11 +270,11 @@
             transition: all 0.3s ease;
             transform: scale(1);
         }
-        
-        .show-card:hover {
-            background-color: var(--bg-color-light);
-            transform: scale(1.05);
-        }
+
+            .show-card:hover {
+                background-color: var(--bg-color-light);
+                transform: scale(1.05);
+            }
 
         .show-date {
             text-align: center;
@@ -292,14 +297,14 @@
             flex: 1;
         }
 
-        .show-details h4 {
-            font-size: 1.25rem;
-            font-weight: 600;
-        }
+            .show-details h4 {
+                font-size: 1.25rem;
+                font-weight: 600;
+            }
 
-        .show-details p {
-            color: #9ca3af;
-        }
+            .show-details p {
+                color: #9ca3af;
+            }
 
         .show-ticket-btn {
             padding: 0.5rem 1rem;
@@ -310,10 +315,10 @@
             transition: background-color 0.3s ease;
         }
 
-        .show-ticket-btn:hover {
-            background-color: var(--primary-color-hover);
-        }
-        
+            .show-ticket-btn:hover {
+                background-color: var(--primary-color-hover);
+            }
+
         /* Footer */
         .footer {
             background-color: var(--bg-color-mid);
@@ -343,10 +348,10 @@
             color: #9ca3af;
         }
 
-        .social-links a:hover {
-            color: #fff;
-        }
-        
+            .social-links a:hover {
+                color: #fff;
+            }
+
         .footer-links-title {
             font-size: 1.25rem;
             font-weight: 600;
@@ -368,16 +373,16 @@
             transition: color 0.3s ease;
         }
 
-        .footer-links a:hover {
-            color: #fff;
-        }
-        
+            .footer-links a:hover {
+                color: #fff;
+            }
+
         .footer-bottom {
             border-top: 1px solid #374151;
             padding-top: 2rem;
             text-align: center;
         }
-        
+
         .footer-bottom-links {
             display: flex;
             justify-content: center;
@@ -387,8 +392,13 @@
 
         /* Animations */
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
 
         @keyframes fadeInUp {
@@ -396,54 +406,78 @@
                 opacity: 0;
                 transform: translateY(20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
-        
-        .animate-fade-in { animation: fadeIn 0.8s ease-out; }
-        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out; }
-        .delay-150 { animation-delay: 0.15s; }
-        .delay-300 { animation-delay: 0.3s; }
-        .delay-450 { animation-delay: 0.45s; }
-        
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .delay-150 {
+            animation-delay: 0.15s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-450 {
+            animation-delay: 0.45s;
+        }
+
         /* Responsive Design */
         @media (min-width: 768px) {
             .header-nav, .header-actions {
                 display: flex;
             }
+
             .hero-content h1 {
                 font-size: 4rem;
             }
+
             .about-grid {
                 grid-template-columns: 1fr 1fr;
             }
-            .about-grid .order-2 {
-                order: 2;
-            }
-            .about-grid .order-1 {
-                order: 1;
-            }
+
+                .about-grid .order-2 {
+                    order: 2;
+                }
+
+                .about-grid .order-1 {
+                    order: 1;
+                }
+
             .card-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+
             .shows-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+
             .footer-grid {
                 grid-template-columns: repeat(4, 1fr);
             }
+
             .footer-bottom {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
             }
+
             .footer-bottom-links {
                 margin-top: 0;
             }
         }
-        
+
         @media (min-width: 1024px) {
             .card-grid {
                 grid-template-columns: repeat(3, 1fr);
@@ -456,8 +490,7 @@
     <header class="header">
         <div class="container">
             <a href="index.html" class="header-logo">
-                <i class="fas fa-copyright" style="color: var(--accent-color);"></i>
-                <span>Aura</span>
+                AURA
             </a>
             <nav class="header-nav">
                 <a href="marketplace.html">Marketplace</a>
@@ -472,13 +505,13 @@
     </header>
 
     <main>
-        <!-- Hero Section -->
+        <!-- Hero Section - Introduction to the band -->
         <section class="hero-section">
-            <div class="hero-section-bg" style="background-image: url('https://placehold.co/1280x720/1f2937/fff?text=D!GGET');"></div>
+            <div class="hero-section-bg" style="background-image: url('photos/digget.jpg');"></div>
             <div class="hero-content">
                 <p class="animate-fade-in">Featured Artist</p>
                 <h1 class="animate-fade-in-up">D!GGET</h1>
-                <p class="animate-fade-in-up delay-150">A vibrant local band from Baku, D!GGET pushes the boundaries of post-punk with energetic performances and compelling lyrical narratives.</p>
+                <p class="animate-fade-in-up delay-150">A vibrant post-punk band from Baku, D!GGET merges raw energy with atmospheric sounds, creating music that explores the urban pulse of the city.</p>
                 <div class="hero-buttons">
                     <button class="hero-button animate-fade-in-up delay-300">
                         Listen Now <i class="fas fa-play ml-2"></i>
@@ -490,8 +523,8 @@
             </div>
         </section>
 
-        <!-- About Section -->
-        <section class="section-padding">
+        <!-- About Section - Detailed band description -->
+        <!--<section class="section-padding">
             <div class="container">
                 <div class="about-grid">
                     <div class="order-2">
@@ -500,13 +533,13 @@
                         <p>The band's members, with diverse musical backgrounds, found a common ground in their shared passion for pushing creative boundaries. Their live shows are known for being immersive experiences, drawing audiences in with powerful rhythms and haunting melodies.</p>
                     </div>
                     <div class="order-1 about-image">
-                        <img src="https://placehold.co/600x400/1f2937/fff?text=Band+Live+Photo" alt="D!GGET performing live">
+                        <img src="photos/digget.jpg" alt="D!GGET performing live">
                     </div>
                 </div>
             </div>
-        </section>
+        </section>-->
 
-        <!-- Discography Section -->
+        <!-- Discography Section - Listing of albums and singles -->
         <section class="section-padding" style="background-color: var(--bg-color-mid);">
             <div class="container">
                 <div class="section-center">
@@ -516,33 +549,33 @@
                 <div class="card-grid">
                     <!-- Album Card 1 -->
                     <div class="card">
-                        <img src="https://placehold.co/400x400/1f2937/fff?text=EP+Artwork+1" alt="Album artwork for EP 1" class="card-img">
+                        <img src="photos/digget.jpg" alt="Album artwork for 'Neon Dreams'" class="card-img">
                         <div class="card-content">
-                            <h3>Echoes from the Void</h3>
-                            <p>EP - Released 2023</p>
+                            <h3>Neon Dreams</h3>
+                            <p>EP - Released 2024</p>
                         </div>
                     </div>
                     <!-- Album Card 2 -->
                     <div class="card">
-                        <img src="https://placehold.co/400x400/1f2937/fff?text=Album+Artwork+2" alt="Album artwork for full-length album 2" class="card-img">
+                        <img src="photos/digget.jpg" alt="Album artwork for 'Urban Decay'" class="card-img">
                         <div class="card-content">
-                            <h3>City Ghosts</h3>
-                            <p>Full Album - Released 2022</p>
+                            <h3>Urban Decay</h3>
+                            <p>Full Album - Released 2023</p>
                         </div>
                     </div>
                     <!-- Album Card 3 -->
                     <div class="card">
-                        <img src="https://placehold.co/400x400/1f2937/fff?text=Single+Artwork" alt="Artwork for single 'Streetlight Serenade'" class="card-img">
+                        <img src="photos/digget.jpg" alt="Artwork for single 'Echoes of the Caspian'" class="card-img">
                         <div class="card-content">
-                            <h3>Streetlight Serenade</h3>
-                            <p>Single - Released 2021</p>
+                            <h3>Echoes of the Caspian</h3>
+                            <p>Single - Released 2022</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Upcoming Shows Section -->
+        <!-- Upcoming Shows Section - Listing of upcoming live performances -->
         <section class="section-padding">
             <div class="container">
                 <div class="section-center">
